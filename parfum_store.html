@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PARFUM | Essential Parfums Paris - Algérie</title>
+    <!-- استخدام مكتبة Tailwind CSS للتصميم العصري والسريع -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light: '#FDFBF7', // خلفية كريمية فاخرة هادئة
+                            dark: '#1A1A1A',  // لون داكن أنيق للكتابة والعناصر الأساسية
+                            gray: '#707070',  // لون رمادي للنصوص الفرعية
+                            gold: '#D4AF37',  // لمسة ذهبية للمؤشرات والعروض
+                            accent: '#F4EFE6' // لون كريمي غامق للفواصل والأزرار الثانوية
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- استيراد خطوط جوجل الفاخرة -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF7;
+            color: #1A1A1A;
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        /* تصميم مخصص لشريط التمرير */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDFBF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1A1A1A;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- شريط الإعلان العلوي الترويجي -->
+    <div class="bg-brand-dark text-white text-xs tracking-widest py-2 px-4 text-center uppercase font-medium">
+        LIVRAISON GRATUITE EN ALGÉRIE À PARTIR DE 15 000 DZD • PAIEMENT À L'ACHAT (COD)
+    </div>
+
+    <!-- رأس الصفحة (Header) -->
+    <header class="sticky top-0 z-40 bg-brand-light/95 backdrop-blur-md border-b border-brand-accent transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- زر القائمة الجانبية للهواتف -->
+            <button onclick="toggleMobileMenu(true)" class="p-2 -ml-2 text-brand-dark hover:opacity-70 focus:outline-none" aria-label="Menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+
+            <!-- شعار الموقع الفاخر -->
+            <a href="#" onclick="showView('home')" class="text-center flex flex-col items-center">
+                <span class="text-xl sm:text-2xl font-serif tracking-[0.25em] font-semibold uppercase">PARFUMS</span>
+                <span class="text-[9px] tracking-[0.4em] text-brand-gray uppercase -mt-1">PARIS - ALGER</span>
+            </a>
+
+            <!-- أيقونة سلة المشتريات والدفع -->
+            <div class="flex items-center space-x-2">
+                <button onclick="toggleCart(true)" class="p-2 relative text-brand-dark hover:opacity-70 focus:outline-none" aria-label="Cart">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                    <!-- عدد العناصر في السلة -->
+                    <span id="cart-badge" class="absolute top-1 right-1 bg-brand-dark text-white text-[9px] w-4.5 h-4.5 rounded-full flex items-center justify-center font-bold px-1 hidden">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- محتوى الموقع الأساسي التفاعلي -->
+    <main class="flex-grow">
+
+        <!-- ================= قسم الصفحة الرئيسية ================= -->
+        <section id="view-home" class="view-section">
+            <!-- البانر الرئيسي الإعلاني -->
+            <div class="relative h-[70vh] sm:h-[85vh] bg-[#ECE6DC] flex items-center justify-center overflow-hidden">
+                <div class="absolute inset-0 z-0">
+                    <!-- خلفية مستوحاة من الفيديو مدمجة بشكل راقي -->
+                    <div class="w-full h-full bg-cover bg-center opacity-90 filter brightness-95" style="background-image: url('https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=1600&q=80');"></div>
+                    <div class="absolute inset-0 bg-black/10"></div>
+                </div>
+                
+                <div class="relative z-10 text-center text-white px-4 max-w-3xl">
+                    <h2 class="text-4xl sm:text-6xl font-serif mb-4 leading-tight text-brand-dark">Ambre Latte</h2>
+                    <p class="text-sm sm:text-base tracking-widest text-brand-dark uppercase mb-2">Par Jordi Fernández</p>
+                    <p class="text-xs sm:text-sm italic text-brand-dark/80 mb-8 max-w-md mx-auto">L'alchimie parfaite entre la gourmandise et l'addiction.</p>
+                    <button onclick="goToProduct('ambre-latte')" class="bg-brand-dark text-white px-8 py-3.5 text-xs tracking-widest uppercase hover:bg-white hover:text-brand-dark transition-all duration-300 border border-brand-dark">
+                        Découvrir
+                    </button>
+                </div>
+            </div>
+
+            <!-- قسم تعريف الفلسفة الفاخرة للماركة -->
+            <div class="max-w-4xl mx-auto text-center py-16 px-4">
+                <p class="text-xl sm:text-2xl font-serif italic text-brand-dark leading-relaxed mb-6">
+                    "Une démarche unique de haute parfumerie accessible. Des ingrédients d'exception traduits par les plus grands parfumeurs du monde."
+                </p>
+                <div class="w-12 h-[1px] bg-brand-dark mx-auto"></div>
+            </div>
+
+            <!-- شبكة المنتجات الفاخرة الأكثر طلباً (Most Loved) -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-brand-accent">
+                <h2 class="text-2xl sm:text-3xl font-serif text-center mb-12">Nos Créations les Plus Aimées</h2>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8">
+                    <!-- كرت المنتج 1 -->
+                    <div class="group cursor-pointer" onclick="goToProduct('ambre-latte')">
+                        <div class="bg-brand-accent/40 aspect-square flex items-center justify-center p-6 overflow-hidden relative transition-all duration-300 group-hover:bg-brand-accent/75">
+                            <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80" alt="Ambre Latte" class="max-h-full object-contain transition-transform duration-500 group-hover:scale-105">
+                            <span class="absolute top-3 left-3 bg-brand-dark text-white text-[9px] tracking-widest uppercase px-2 py-1">Nouveau</span>
+                        </div>
+                        <div class="mt-4 text-center">
+                            <h3 class="font-serif text-base group-hover:underline">AMBRE LATTE</h3>
+                            <p class="text-xs text-brand-gray italic">Par Jordi Fernández</p>
+                            <p class="text-sm font-semibold mt-1">12 900 DZD</p>
+                        </div>
+                    </div>
+
+                    <!-- كرت المنتج 2 -->
+                    <div class="group cursor-pointer" onclick="goToProduct('velvet-iris')">
+                        <div class="bg-brand-accent/40 aspect-square flex items-center justify-center p-6 overflow-hidden relative transition-all duration-300 group-hover:bg-brand-accent/75">
+                            <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80" alt="Velvet Iris" class="max-h-full object-contain transition-transform duration-500 group-hover:scale-105">
+                            <span class="absolute top-3 left-3 bg-brand-dark text-white text-[9px] tracking-widest uppercase px-2 py-1">Best Seller</span>
+                        </div>
+                        <div class="mt-4 text-center">
+                            <h3 class="font-serif text-base group-hover:underline">VELVET IRIS</h3>
+                            <p class="text-xs text-brand-gray italic">Par Dominique Ropion</p>
+                            <p class="text-sm font-semibold mt-1">13 500 DZD</p>
+                        </div>
+                    </div>
+
+                    <!-- كرت المنتج 3 -->
+                    <div class="group cursor-pointer" onclick="goToProduct('neroli-botanica')">
+                        <div class="bg-brand-accent/40 aspect-square flex items-center justify-center p-6 overflow-hidden relative transition-all duration-300 group-hover:bg-brand-accent/75">
+                            <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=600&q=80" alt="Néroli Botanica" class="max-h-full object-contain transition-transform duration-500 group-hover:scale-105">
+                        </div>
+                        <div class="mt-4 text-center">
+                            <h3 class="font-serif text-base group-hover:underline">NÉROLI BOTANICA</h3>
+                            <p class="text-xs text-brand-gray italic">Par Anne Flipo</p>
+                            <p class="text-sm font-semibold mt-1">12 900 DZD</p>
+                        </div>
+                    </div>
+
+                    <!-- كرت المنتج 4 -->
+                    <div class="group cursor-pointer" onclick="goToProduct('orange-santal')">
+                        <div class="bg-brand-accent/40 aspect-square flex items-center justify-center p-6 overflow-hidden relative transition-all duration-300 group-hover:bg-brand-accent/75">
+                            <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=80" alt="Orange X Santal" class="max-h-full object-contain transition-transform duration-500 group-hover:scale-105">
+                        </div>
+                        <div class="mt-4 text-center">
+                            <h3 class="font-serif text-base group-hover:underline">ORANGE X SANTAL</h3>
+                            <p class="text-xs text-brand-gray italic">Par Natalie Gracia-Cetto</p>
+                            <p class="text-sm font-semibold mt-1">11 800 DZD</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </section>
+
+        <!-- ================= قسم صفحة تفاصيل المنتج التفاعلية ================= -->
+        <section id="view-product" class="view-section hidden py-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- شريط الرجوع والمسار -->
+                <nav class="flex mb-8 text-xs tracking-widest text-brand-gray uppercase" aria-label="Breadcrumb">
+                    <button onclick="showView('home')" class="hover:text-brand-dark">Accueil</button>
+                    <span class="mx-2">/</span>
+                    <span class="text-brand-dark" id="breadcrumb-product-name">Nom du Parfum</span>
+                </nav>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-start">
+                    <!-- معرض صور المنتج الكبير -->
+                    <div class="bg-brand-accent/30 p-8 sm:p-12 aspect-square flex items-center justify-center rounded-sm">
+                        <img id="product-detail-image" src="" alt="" class="max-h-[75vh] object-contain">
+                    </div>
+
+                    <!-- تفاصيل المنتج وأزرار الطلب -->
+                    <div class="flex flex-col">
+                        <span class="text-xs tracking-[0.3em] uppercase text-brand-gray mb-1">Eau de Parfum</span>
+                        <h1 id="product-detail-name" class="text-3xl sm:text-4xl font-serif font-medium tracking-wide mb-1">Nom du Parfum</h1>
+                        <p id="product-detail-creator" class="text-xs tracking-widest text-brand-gray italic mb-6">Par Parfumeur</p>
+                        
+                        <div id="product-detail-price" class="text-xl sm:text-2xl font-semibold text-brand-dark mb-6">0 DZD</div>
+                        
+                        <!-- اختيار حجم الزجاجة -->
+                        <div class="mb-8">
+                            <label class="block text-xs tracking-widest uppercase text-brand-gray mb-3">Taille du flacon</label>
+                            <div class="flex gap-3">
+                                <button onclick="selectProductSize(100)" id="btn-size-100" class="flex-1 py-3 border border-brand-dark text-xs tracking-widest uppercase font-medium transition-all duration-200">
+                                    100 ml
+                                </button>
+                                <button onclick="selectProductSize(150)" id="btn-size-150" class="flex-1 py-3 border border-brand-accent text-xs tracking-widest uppercase font-medium hover:border-brand-dark transition-all duration-200">
+                                    150 ml
+                                </button>
+                                <button onclick="selectProductSize(10)" id="btn-size-10" class="flex-1 py-3 border border-brand-accent text-xs tracking-widest uppercase font-medium hover:border-brand-dark transition-all duration-200">
+                                    10 ml (Voyage)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- اختيار الكمية -->
+                        <div class="mb-8">
+                            <label class="block text-xs tracking-widest uppercase text-brand-gray mb-3">Quantité (الكمية)</label>
+                            <div class="flex items-center w-32 border border-brand-accent">
+                                <button onclick="updateProductDetailQuantity(-1)" class="w-10 py-3 text-brand-dark hover:bg-brand-accent transition-colors">-</button>
+                                <input type="number" id="product-detail-quantity" value="1" min="1" max="10" class="w-12 py-3 text-center text-sm font-medium focus:outline-none bg-transparent" readonly>
+                                <button onclick="updateProductDetailQuantity(1)" class="w-10 py-3 text-brand-dark hover:bg-brand-accent transition-colors">+</button>
+                            </div>
+                        </div>
+
+                        <!-- زر إضافة المنتج للسلة والتفعيل -->
+                        <button onclick="addProductToCartFromDetail()" class="w-full bg-brand-dark text-white py-4 text-xs tracking-widest uppercase hover:bg-[#333333] transition-all duration-300 flex items-center justify-center space-x-2 font-medium">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                            <span>AJOUTER AU PANIER</span>
+                        </button>
+
+                        <!-- قائمة التبويبات المنسدلة التفاعلية (Accordion Tabs) مثل الفيديو تماماً -->
+                        <div class="mt-10 border-t border-brand-accent">
+                            <!-- التبويب 1: الوصف -->
+                            <div class="border-b border-brand-accent">
+                                <button onclick="toggleAccordion('desc')" class="w-full py-4 flex justify-between items-center text-left focus:outline-none">
+                                    <span class="text-xs tracking-widest uppercase font-medium text-brand-dark">DESCRIPTION</span>
+                                    <span id="accordion-icon-desc" class="text-lg transition-transform duration-200">+</span>
+                                </button>
+                                <div id="accordion-content-desc" class="max-h-0 overflow-hidden transition-all duration-300">
+                                    <p id="product-tab-description" class="text-sm text-brand-gray/90 leading-relaxed pb-4">
+                                        الوصف الخاص بالعطر ومكوناته الأساسية الفريدة.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- التبويب 2: التركيبة والمكونات -->
+                            <div class="border-b border-brand-accent">
+                                <button onclick="toggleAccordion('comp')" class="w-full py-4 flex justify-between items-center text-left focus:outline-none">
+                                    <span class="text-xs tracking-widest uppercase font-medium text-brand-dark">COMPOSITION</span>
+                                    <span id="accordion-icon-comp" class="text-lg transition-transform duration-200">+</span>
+                                </button>
+                                <div id="accordion-content-comp" class="max-h-0 overflow-hidden transition-all duration-300">
+                                    <p id="product-tab-composition" class="text-xs font-mono text-brand-gray/90 leading-relaxed pb-4">
+                                        تركيبة المكونات الكيميائية النظيفة والخامات الفاخرة المستعملة في هذا العطر.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- التبويب 3: الالتزامات البيئية -->
+                            <div class="border-b border-brand-accent">
+                                <button onclick="toggleAccordion('comm')" class="w-full py-4 flex justify-between items-center text-left focus:outline-none">
+                                    <span class="text-xs tracking-widest uppercase font-medium text-brand-dark">NOS ENGAGEMENTS</span>
+                                    <span id="accordion-icon-comm" class="text-lg transition-transform duration-200">+</span>
+                                </button>
+                                <div id="accordion-content-comm" class="max-h-0 overflow-hidden transition-all duration-300">
+                                    <ul class="text-sm text-brand-gray/90 leading-relaxed pb-4 list-disc pl-5 space-y-1">
+                                        <li>90% d'ingrédients d'origine naturelle.</li>
+                                        <li>Alcool de betterave biologique, sans colorant.</li>
+                                        <li>Flacon rechargeable à l'infini.</li>
+                                        <li>Non testé sur les animaux (Vegan).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- منتجات ذات صلة -->
+                <div class="mt-20 border-t border-brand-accent pt-12">
+                    <h3 class="text-xl sm:text-2xl font-serif mb-8 text-center text-brand-dark">Nos autres créations</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8" id="related-products-container">
+                        <!-- سيتم حقن المنتجات ذات الصلة هنا عبر Javascript -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= قسم صفحة الدفع عند الاستلام COD الجزائري (Checkout) ================= -->
+        <section id="view-checkout" class="view-section hidden py-10 bg-brand-accent/10">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6">
+                <h1 class="text-2xl sm:text-3xl font-serif text-center mb-8 tracking-wide">Formulaire de Livraison (COD)</h1>
+                
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                    <!-- تفاصيل الطلب والدفع -->
+                    <div class="bg-white p-6 rounded shadow-sm border border-brand-accent md:col-span-7">
+                        <h2 class="text-xs tracking-widest uppercase text-brand-gray mb-6 border-b pb-2 font-medium">Informations de livraison</h2>
+                        
+                        <form id="cod-form" onsubmit="handleCheckoutSubmit(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-brand-dark font-medium mb-1.5" for="name">Nom et Prénom (الإسم واللقب) <span class="text-red-500">*</span></label>
+                                <input type="text" id="cust-name" required class="w-full border border-brand-accent px-4 py-2.5 text-sm focus:outline-none focus:border-brand-dark" placeholder="Mohamed Alami">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-brand-dark font-medium mb-1.5" for="phone">Numéro de Téléphone (رقم الهاتف) <span class="text-red-500">*</span></label>
+                                <input type="tel" id="cust-phone" required class="w-full border border-brand-accent px-4 py-2.5 text-sm focus:outline-none focus:border-brand-dark" placeholder="0550123456">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs uppercase tracking-wider text-brand-dark font-medium mb-1.5" for="wilaya">Wilaya (الولاية) <span class="text-red-500">*</span></label>
+                                    <select id="cust-wilaya" onchange="onWilayaChange()" required class="w-full border border-brand-accent px-3 py-2.5 text-sm focus:outline-none focus:border-brand-dark bg-white">
+                                        <!-- سيتم ملء الـ 58 ولاية برمجياً عبر الـ Javascript -->
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs uppercase tracking-wider text-brand-dark font-medium mb-1.5" for="commune">Commune (البلدية) <span class="text-red-500">*</span></label>
+                                    <input type="text" id="cust-commune" required class="w-full border border-brand-accent px-4 py-2.5 text-sm focus:outline-none focus:border-brand-dark" placeholder="Alger-Centre">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-brand-dark font-medium mb-1.5" for="address">Adresse de livraison (العنوان بالتفصيل) <span class="text-red-500">*</span></label>
+                                <textarea id="cust-address" required rows="3" class="w-full border border-brand-accent px-4 py-2.5 text-sm focus:outline-none focus:border-brand-dark" placeholder="Rue de la liberté, appartement 5, Alger"></textarea>
+                            </div>
+
+                            <div class="pt-4">
+                                <button type="submit" class="w-full bg-brand-dark text-white py-4 text-xs tracking-widest uppercase hover:bg-[#333333] transition-all duration-300 font-bold flex items-center justify-center space-x-2">
+                                    <span>CONFIRMER LA COMMANDE</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- ملخص سلة المشتريات والأسعار والشحن -->
+                    <div class="bg-white p-6 rounded border border-brand-accent md:col-span-5 sticky top-24">
+                        <h2 class="text-xs tracking-widest uppercase text-brand-gray mb-4 border-b pb-2 font-medium">Résumé de la commande</h2>
+                        
+                        <!-- قائمة العناصر المطلوبة -->
+                        <div id="checkout-items-list" class="divide-y divide-brand-accent max-h-60 overflow-y-auto mb-4 pr-1">
+                            <!-- سيتم حقن المنتجات برمجياً -->
+                        </div>
+
+                        <!-- ملخص الحسابات للشحن والدفع الكلي -->
+                        <div class="space-y-3 pt-4 border-t border-brand-accent text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-brand-gray">Sous-total</span>
+                                <span id="checkout-subtotal">0 DZD</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-brand-gray">Livraison (الشحن)</span>
+                                <span id="checkout-shipping" class="text-brand-dark font-medium">0 DZD</span>
+                            </div>
+                            <div class="flex justify-between text-base font-semibold pt-3 border-t border-brand-accent">
+                                <span>Total (الدفع عند الاستلام)</span>
+                                <span id="checkout-total">0 DZD</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= نافذة نجاح الطلب (Order Success Screen) ================= -->
+        <section id="view-success" class="view-section hidden py-16 text-center max-w-xl mx-auto px-4">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 text-green-600">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <h1 class="text-3xl font-serif mb-4">Commande Confirmée !</h1>
+            <p class="text-brand-gray text-sm mb-6 leading-relaxed">
+                Merci pour votre confiance. Votre commande a été enregistrée avec succès sous la référence <strong id="success-ref" class="text-brand-dark">#COD-0000</strong>. Notre service client vous contactera par téléphone dans les plus brefs délais pour confirmer l'expédition.
+            </p>
+            <button onclick="showView('home')" class="bg-brand-dark text-white px-8 py-3.5 text-xs tracking-widest uppercase hover:bg-[#333333] transition-all duration-300">
+                Retour à l'accueil
+            </button>
+        </section>
+
+    </main>
+
+    <!-- تذييل الصفحة الفاخر (Footer) -->
+    <footer class="bg-brand-dark text-white/90 pt-16 pb-12 border-t border-brand-accent mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <!-- نبذة عن المتجر -->
+                <div>
+                    <h3 class="text-base font-serif uppercase tracking-widest mb-4">PARFUM</h3>
+                    <p class="text-xs text-white/60 leading-relaxed mb-4">
+                        Une sélection raffinée de parfums de haute couture créés par les plus célèbres nez de Paris, maintenant disponible pour nos clients en Algérie avec livraison directe.
+                    </p>
+                </div>
+
+                <!-- روابط مساعدة -->
+                <div>
+                    <h4 class="text-xs tracking-widest uppercase font-bold mb-4">Aide & Contact</h4>
+                    <ul class="text-xs space-y-3 text-white/70">
+                        <li><a href="#" class="hover:text-white transition-colors">Suivi de commande</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Tarifs de livraison</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Foire aux questions (FAQ)</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contactez-nous</a></li>
+                    </ul>
+                </div>
+
+                <!-- منتجات مميزة -->
+                <div>
+                    <h4 class="text-xs tracking-widest uppercase font-bold mb-4">Créations</h4>
+                    <ul class="text-xs space-y-3 text-white/70">
+                        <li><button onclick="goToProduct('ambre-latte')" class="hover:text-white transition-colors">Ambre Latte</button></li>
+                        <li><button onclick="goToProduct('velvet-iris')" class="hover:text-white transition-colors">Velvet Iris</button></li>
+                        <li><button onclick="goToProduct('neroli-botanica')" class="hover:text-white transition-colors">Néroli Botanica</button></li>
+                        <li><button onclick="goToProduct('orange-santal')" class="hover:text-white transition-colors">Orange X Santal</button></li>
+                    </ul>
+                </div>
+
+
+            </div>
+
+            <!-- حقوق النشر -->
+            <div class="border-t border-white/10 mt-8 pt-6 pb-6 text-center text-xs text-white/50 tracking-widest">
+                <p>© 2026 PARFUMS PARIS - ALGER. TOUS DROITS RÉSERVÉS.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= سلة المشتريات الجانبية المنزلقة (Cart Drawer) ================= -->
+    <div id="cart-drawer-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/40 z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+    <div id="cart-drawer" class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-brand-light z-50 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- ترويسة السلة الجانبية -->
+        <div class="p-6 border-b border-brand-accent flex justify-between items-center">
+            <h2 class="text-xs tracking-[0.2em] font-semibold uppercase">PANIER (<span id="cart-count">0</span>)</h2>
+            <button onclick="toggleCart(false)" class="p-1 hover:opacity-60 text-brand-dark">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <!-- محتويات السلة المنزلقة -->
+        <div id="cart-drawer-items" class="flex-grow overflow-y-auto p-6 divide-y divide-brand-accent">
+            <!-- المنتجات ستظهر هنا بشكل ديناميكي -->
+        </div>
+
+        <!-- ملخص السلة وأزرار الشحن والدفع -->
+        <div class="p-6 border-t border-brand-accent bg-brand-accent/20">
+            <div class="flex justify-between items-center text-sm font-semibold mb-6">
+                <span class="tracking-widest uppercase">SOUS-TOTAL</span>
+                <span id="cart-drawer-subtotal">0 DZD</span>
+            </div>
+            <p class="text-[10px] text-brand-gray uppercase tracking-widest text-center mb-4">Livraison gratuite disponible en Algérie</p>
+            <button onclick="goToCheckout()" class="w-full bg-brand-dark text-white py-4 text-xs tracking-widest uppercase font-bold hover:bg-[#333333] transition-all duration-300">
+                PASSER LA COMMANDE (COD)
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= القائمة الجانبية اليسرى للهواتف (Mobile Navigation) ================= -->
+    <div id="menu-drawer-overlay" onclick="toggleMobileMenu(false)" class="fixed inset-0 bg-black/40 z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+    <div id="menu-drawer" class="fixed left-0 top-0 bottom-0 w-full max-w-xs bg-brand-light z-50 shadow-2xl -translate-x-full transition-transform duration-300 flex flex-col p-6">
+        <div class="flex justify-between items-center mb-8">
+            <span class="text-sm tracking-widest uppercase font-bold text-brand-dark">MENU</span>
+            <button onclick="toggleMobileMenu(false)" class="p-1 hover:opacity-60 text-brand-dark">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <nav class="space-y-6 text-sm tracking-widest uppercase font-medium">
+            <button onclick="showView('home'); toggleMobileMenu(false);" class="block text-left hover:text-brand-gray transition-colors w-full">Accueil</button>
+            <div class="border-t border-brand-accent my-4"></div>
+            <span class="block text-xs text-brand-gray font-normal tracking-widest">PRODUITS</span>
+            <button onclick="goToProduct('ambre-latte'); toggleMobileMenu(false);" class="block text-left hover:text-brand-gray transition-colors w-full">Ambre Latte</button>
+            <button onclick="goToProduct('velvet-iris'); toggleMobileMenu(false);" class="block text-left hover:text-brand-gray transition-colors w-full">Velvet Iris</button>
+            <button onclick="goToProduct('neroli-botanica'); toggleMobileMenu(false);" class="block text-left hover:text-brand-gray transition-colors w-full">Néroli Botanica</button>
+            <button onclick="goToProduct('orange-santal'); toggleMobileMenu(false);" class="block text-left hover:text-brand-gray transition-colors w-full">Orange X Santal</button>
+        </nav>
+    </div>
+
+    <!-- ================= منطق وبرمجة المتجر (Javascript & Store State) ================= -->
+    <script>
+        // قاعدة بيانات المنتجات (العطور المعروضة في الفيديو)
+        const productsDatabase = {
+            'ambre-latte': {
+                id: 'ambre-latte',
+                name: 'AMBRE LATTE',
+                creator: 'Par Jordi Fernández',
+                price: { 100: 12900, 150: 17500, 10: 2900 },
+                image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80',
+                description: "Ambre Latte est une invitation sensorielle irrésistible. Un parfum ambré boisé d'une volupté totale où la rondeur du lait chaud fusionne avec la complexité boisée de l'ambre et l'intensité aromatique du café.",
+                composition: "ALCOHOL DENAT. • PARFUM (FRAGRANCE) • AQUA (WATER) • COUMARIN • LIMONENE • LINALOOL • BENZYL BENZOATE • CITRAL • EUGENOL."
+            },
+            'velvet-iris': {
+                id: 'velvet-iris',
+                name: 'VELVET IRIS',
+                creator: 'Par Dominique Ropion',
+                price: { 100: 13500, 150: 18900, 10: 3100 },
+                image: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80',
+                description: "Ode à la délicatesse des pétales de l'iris. Velvet Iris est un parfum riche, poudré et crémeux, complété par des notes boisées et veloutées de cèdre et de santal blanc, laissant un sillage divinement charnel.",
+                composition: "ALCOHOL DENAT. • PARFUM (FRAGRANCE) • AQUA (WATER) • ALPHA-ISOMETHYL IONONE • GERANIOL • CITRONELLOL • BENZYL SALICYLATE."
+            },
+            'neroli-botanica': {
+                id: 'neroli-botanica',
+                name: 'NÉROLI BOTANICA',
+                creator: 'Par Anne Flipo',
+                price: { 100: 12900, 150: 17500, 10: 2900 },
+                image: 'https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=600&q=80',
+                description: "Un choc olfactif hespéridé et floral. Néroli Botanica capture l'essence pure de la fleur d'oranger fraîchement cueillie, dynamisée par des notes de gingembre vert et enveloppée de muscs soyeux.",
+                composition: "ALCOHOL DENAT. • PARFUM (FRAGRANCE) • AQUA (WATER) • LIMONENE • LINALOOL • GERANIOL • CITRAL • CITRONELLOL."
+            },
+            'orange-santal': {
+                id: 'orange-santal',
+                name: 'ORANGE X SANTAL',
+                creator: 'Par Natalie Gracia-Cetto',
+                price: { 100: 11800, 150: 16000, 10: 2500 },
+                image: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=80',
+                description: "Une fraîcheur enveloppante et boisée. L'orange amère naturelle d'Italie pétille au contact d'un bois de santal d'Australie crémeux, créant un contraste vibrant et lumineux d'une grande sophistication.",
+                composition: "ALCOHOL DENAT. • PARFUM (FRAGRANCE) • AQUA (WATER) • CITRONELLOL • LIMONENE • LINALOOL • FARNESOL • ISOEUGENOL."
+            }
+        };
+
+        // الـ 58 ولاية جزائرية كاملة مع أسعار الشحن المنطقية
+        const algeriaWilayas = [
+            { code: 1, name: "Adrar (أدرار)", shipping: 800 },
+            { code: 2, name: "Chlef (الشلف)", shipping: 550 },
+            { code: 3, name: "Laghouat (الأغواط)", shipping: 600 },
+            { code: 4, name: "Oum El Bouaghi (أم البواقي)", shipping: 550 },
+            { code: 5, name: "Batna (باتنة)", shipping: 550 },
+            { code: 6, name: "Béjaïa (بجاية)", shipping: 500 },
+            { code: 7, name: "Biskra (بسكرة)", shipping: 600 },
+            { code: 8, name: "Béchar (بشار)", shipping: 800 },
+            { code: 9, name: "Blida (البليدة)", shipping: 400 },
+            { code: 10, name: "Bouira (البويرة)", shipping: 500 },
+            { code: 11, name: "Tamanrasset (تمنراست)", shipping: 900 },
+            { code: 12, name: "Tébessa (تبسة)", shipping: 600 },
+            { code: 13, name: "Tlemcen (تلمسان)", shipping: 550 },
+            { code: 14, name: "Tiaret (تيارت)", shipping: 550 },
+            { code: 15, name: "Tizi Ouzou (تيزي وزو)", shipping: 450 },
+            { code: 16, name: "Alger (الجزائر العاصمة)", shipping: 350 },
+            { code: 17, name: "Djelfa (الجلفة)", shipping: 550 },
+            { code: 18, name: "Jijel (جيجل)", shipping: 500 },
+            { code: 19, name: "Sétif (سطيف)", shipping: 500 },
+            { code: 20, name: "Saïda (سعيدة)", shipping: 550 },
+            { code: 21, name: "Skikda (سكيكدة)", shipping: 500 },
+            { code: 22, name: "Sidi Bel Abbès (سيدي بلعباس)", shipping: 550 },
+            { code: 23, name: "Annabba (عنابة)", shipping: 500 },
+            { code: 24, name: "Guelma (قالمة)", shipping: 550 },
+            { code: 25, name: "Constantine (قسنطينة)", shipping: 500 },
+            { code: 26, name: "Médéa (المدية)", shipping: 450 },
+            { code: 27, name: "Mostaganem (مستغانم)", shipping: 550 },
+            { code: 28, name: "M'Sila (المسيلة)", shipping: 550 },
+            { code: 29, name: "Mascara (معسكر)", shipping: 550 },
+            { code: 30, name: "Ouargla (ورقلة)", shipping: 700 },
+            { code: 31, name: "Oran (وهران)", shipping: 500 },
+            { code: 32, name: "El Bayadh (البيض)", shipping: 650 },
+            { code: 33, name: "Illizi (إليزي)", shipping: 900 },
+            { code: 34, name: "Bordj Bou Arréridj (برج بوعريريج)", shipping: 500 },
+            { code: 35, name: "Boumerdès (بومرداس)", shipping: 400 },
+            { code: 36, name: "El Tarf (الطارف)", shipping: 600 },
+            { code: 37, name: "Tindouf (تندوف)", shipping: 950 },
+            { code: 38, name: "Tissemsilt (تيسمسيلت)", shipping: 550 },
+            { code: 39, name: "El Oued (الوادي)", shipping: 650 },
+            { code: 40, name: "Khenchela (خنشلة)", shipping: 600 },
+            { code: 41, name: "Souk Ahras (سوق أهراس)", shipping: 600 },
+            { code: 42, name: "Tipaza (تيبازة)", shipping: 450 },
+            { code: 43, name: "Mila (ميلة)", shipping: 550 },
+            { code: 44, name: "Aïn Defla (عين الدفلى)", shipping: 500 },
+            { code: 45, name: "Naâma (نعامة)", shipping: 650 },
+            { code: 46, name: "Aïn Témouchent (عين تموشنت)", shipping: 550 },
+            { code: 47, name: "Ghardaïa (غرداية)", shipping: 650 },
+            { code: 48, name: "Relizane (غليزان)", shipping: 550 },
+            { code: 49, name: "El M'Ghair (المغير)", shipping: 700 },
+            { code: 50, name: "El Meniaa (المنيعة)", shipping: 700 },
+            { code: 51, name: "Ouled Djellal (أولاد جلال)", shipping: 650 },
+            { code: 52, name: "Bordj Baji Mokhtar (برج باجي مختار)", shipping: 950 },
+            { code: 53, name: "Béni Abbès (بني عباس)", shipping: 850 },
+            { code: 54, name: "Timimoun (تيميمون)", shipping: 800 },
+            { code: 55, name: "Touggourt (تقرت)", shipping: 700 },
+            { code: 56, name: "Djanet (جانت)", shipping: 950 },
+            { code: 57, name: "In Salah (عين صالح)", shipping: 850 },
+            { code: 58, name: "In Guezzam (عين قزام)", shipping: 950 }
+        ];
+
+        // حالة التطبيق وسلة المشتريات (Application State)
+        let cart = [];
+        let currentSelectedProductId = null;
+        let currentSelectedSize = 100;
+        let currentSelectedQuantity = 1;
+        let activeAccordions = { desc: false, comp: false, comm: false };
+
+        // عند تحميل الصفحة في المتصفح
+        window.onload = function() {
+            populateWilayasDropdown();
+            // بدء العرض من الصفحة الرئيسية تلقائياً
+            showView('home');
+            updateCartUI();
+        };
+
+        // تبديل واجهات العرض (Single Page Navigation)
+        function showView(viewId) {
+            document.querySelectorAll('.view-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            document.getElementById(`view-${viewId}`).classList.remove('hidden');
+            
+            // إعادة التمرير للأعلى
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // الانتقال لصفحة تفاصيل عطر معين
+        function goToProduct(productId) {
+            const product = productsDatabase[productId];
+            if (!product) return;
+
+            currentSelectedProductId = productId;
+            currentSelectedSize = 100; // الحجم الافتراضي
+            currentSelectedQuantity = 1;
+            const qtyInput = document.getElementById('product-detail-quantity');
+            if (qtyInput) qtyInput.value = 1;
+
+            renderRelatedProducts(productId);
+
+            document.getElementById('product-detail-image').src = product.image;
+            document.getElementById('product-detail-image').alt = product.name;
+            document.getElementById('product-detail-name').innerText = product.name;
+            document.getElementById('product-detail-creator').innerText = product.creator;
+            document.getElementById('breadcrumb-product-name').innerText = product.name;
+            document.getElementById('product-tab-description').innerText = product.description;
+            document.getElementById('product-tab-composition').innerText = product.composition;
+
+            updateProductPriceDisplay();
+            updateSizeButtonsStyle();
+            
+            // إغلاق كل المنزلقات تلقائياً عند فتح منتج جديد
+            ['desc', 'comp', 'comm'].forEach(key => {
+                activeAccordions[key] = false;
+                const content = document.getElementById(`accordion-content-${key}`);
+                const icon = document.getElementById(`accordion-icon-${key}`);
+                content.style.maxHeight = '0px';
+                icon.innerText = '+';
+            });
+
+            showView('product');
+        }
+
+        // عرض المنتجات ذات الصلة
+        function renderRelatedProducts(currentId) {
+            const container = document.getElementById('related-products-container');
+            if(!container) return;
+            container.innerHTML = '';
+            const related = Object.values(productsDatabase).filter(p => p.id !== currentId).slice(0, 4);
+            related.forEach(product => {
+                const isNew = product.id === 'ambre-latte' ? '<span class="absolute top-3 left-3 bg-brand-dark text-white text-[9px] tracking-widest uppercase px-2 py-1">Nouveau</span>' : '';
+                container.innerHTML += `
+                    <div class="group cursor-pointer" onclick="goToProduct('${product.id}')">
+                        <div class="bg-brand-accent/40 aspect-square flex items-center justify-center p-6 overflow-hidden relative transition-all duration-300 group-hover:bg-brand-accent/75">
+                            <img src="${product.image}" alt="${product.name}" class="max-h-full object-contain transition-transform duration-500 group-hover:scale-105">
+                            ${isNew}
+                        </div>
+                        <div class="mt-4 text-center">
+                            <h3 class="font-serif text-base group-hover:underline">${product.name}</h3>
+                            <p class="text-sm font-semibold mt-1">${product.price['100'].toLocaleString()} DZD</p>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // تغيير كمية المنتج الحالي
+        function updateProductDetailQuantity(delta) {
+            let newQty = currentSelectedQuantity + delta;
+            if (newQty >= 1 && newQty <= 10) {
+                currentSelectedQuantity = newQty;
+                document.getElementById('product-detail-quantity').value = currentSelectedQuantity;
+            }
+        }
+
+        // تحديث سعر العطر بناءً على الحجم المحدد
+        function updateProductPriceDisplay() {
+            const product = productsDatabase[currentSelectedProductId];
+            const price = product.price[currentSelectedSize];
+            document.getElementById('product-detail-price').innerText = `${price.toLocaleString()} DZD`;
+        }
+
+        // تغيير الحجم المختار
+        function selectProductSize(size) {
+            currentSelectedSize = size;
+            updateProductPriceDisplay();
+            updateSizeButtonsStyle();
+        }
+
+        // تحديث التصميم المرئي لأزرار الأحجام الفعالة والغير فعالة
+        function updateSizeButtonsStyle() {
+            const sizes = [100, 150, 10];
+            sizes.forEach(size => {
+                const btn = document.getElementById(`btn-size-${size}`);
+                if (size === currentSelectedSize) {
+                    btn.className = "flex-1 py-3 border border-brand-dark text-xs tracking-widest uppercase font-semibold transition-all duration-200 bg-brand-dark text-white";
+                } else {
+                    btn.className = "flex-1 py-3 border border-brand-accent text-xs tracking-widest uppercase font-medium hover:border-brand-dark transition-all duration-200 bg-transparent text-brand-dark";
+                }
+            });
+        }
+
+        // التبديل وتأثير منسدل التفاصيل والمكونات
+        function toggleAccordion(key) {
+            activeAccordions[key] = !activeAccordions[key];
+            const content = document.getElementById(`accordion-content-${key}`);
+            const icon = document.getElementById(`accordion-icon-${key}`);
+            
+            if (activeAccordions[key]) {
+                content.style.maxHeight = `${content.scrollHeight}px`;
+                icon.innerText = '−';
+            } else {
+                content.style.maxHeight = '0px';
+                icon.innerText = '+';
+            }
+        }
+
+        // فتح وإغلاق سلة المشتريات الجانبية
+        function toggleCart(show) {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-drawer-overlay');
+            if (show) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        // فتح وإغلاق القائمة الجانبية للهواتف
+        function toggleMobileMenu(show) {
+            const drawer = document.getElementById('menu-drawer');
+            const overlay = document.getElementById('menu-drawer-overlay');
+            if (show) {
+                drawer.classList.remove('-translate-x-full');
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                drawer.classList.add('-translate-x-full');
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        // إضافة المنتج إلى سلة المشتريات من صفحة التفاصيل
+        function addProductToCartFromDetail() {
+            const product = productsDatabase[currentSelectedProductId];
+            if (!product) return;
+
+            // التحقق مما إذا كان المنتج بنفس الحجم موجود في السلة مسبقاً
+            const existingItemIndex = cart.findIndex(item => item.id === product.id && item.size === currentSelectedSize);
+            
+            if (existingItemIndex > -1) {
+                cart[existingItemIndex].quantity += currentSelectedQuantity;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    image: product.image,
+                    size: currentSelectedSize,
+                    price: product.price[currentSelectedSize],
+                    quantity: currentSelectedQuantity
+                });
+            }
+
+            updateCartUI();
+            toggleCart(true); // فتح السلة فوراً لإعلام المشتري
+        }
+
+        // تعديل كمية المنتج بالسلة أو إزالته
+        function updateCartItemQuantity(index, delta) {
+            cart[index].quantity += delta;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        // حساب الأسعار وتحديث واجهة السلة
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cart-drawer-items');
+            cartItemsContainer.innerHTML = '';
+
+            let totalQuantity = 0;
+            let subtotal = 0;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="flex flex-col items-center justify-center h-64 text-center">
+                        <svg class="w-12 h-12 text-brand-gray/40 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                        <p class="text-sm tracking-widest uppercase text-brand-gray">Votre panier est vide</p>
+                    </div>
+                `;
+            } else {
+                cart.forEach((item, index) => {
+                    totalQuantity += item.quantity;
+                    subtotal += item.price * item.quantity;
+
+                    const itemElement = document.createElement('div');
+                    itemElement.className = "flex py-6 space-x-4";
+                    itemElement.innerHTML = `
+                        <img src="${item.image}" alt="${item.name}" class="w-20 h-20 bg-brand-accent/30 object-contain p-2 rounded-sm">
+                        <div class="flex-grow flex flex-col justify-between">
+                            <div>
+                                <h4 class="font-serif text-sm tracking-wide">${item.name}</h4>
+                                <p class="text-[10px] text-brand-gray tracking-widest uppercase mt-0.5">${item.size} ML</p>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <!-- أزرار التحكم بالكمية -->
+                                <div class="flex items-center border border-brand-accent">
+                                    <button onclick="updateCartItemQuantity(${index}, -1)" class="px-2.5 py-1 text-xs hover:bg-brand-accent transition">-</button>
+                                    <span class="px-3 py-1 text-xs font-medium">${item.quantity}</span>
+                                    <button onclick="updateCartItemQuantity(${index}, 1)" class="px-2.5 py-1 text-xs hover:bg-brand-accent transition">+</button>
+                                </div>
+                                <span class="text-sm font-semibold">${(item.price * item.quantity).toLocaleString()} DZD</span>
+                            </div>
+                        </div>
+                    `;
+                    cartItemsContainer.appendChild(itemElement);
+                });
+            }
+
+            // تحديث الشارات والأرقام الإجمالية
+            const badge = document.getElementById('cart-badge');
+            if (totalQuantity > 0) {
+                badge.innerText = totalQuantity;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            document.getElementById('cart-count').innerText = totalQuantity;
+            document.getElementById('cart-drawer-subtotal').innerText = `${subtotal.toLocaleString()} DZD`;
+        }
+
+        // ملء قائمة الولايات الجزائزية (58 ولاية)
+        function populateWilayasDropdown() {
+            const dropdown = document.getElementById('cust-wilaya');
+            dropdown.innerHTML = '<option value="" disabled selected>Sélectionner la Wilaya</option>';
+            
+            algeriaWilayas.forEach(wilaya => {
+                const opt = document.createElement('option');
+                opt.value = wilaya.code;
+                opt.innerText = `${wilaya.code} - ${wilaya.name}`;
+                dropdown.appendChild(opt);
+            });
+        }
+
+        // عند الذهاب إلى صفحة الدفع
+        function goToCheckout() {
+            if (cart.length === 0) {
+                alert("Votre panier est vide. Veuillez y ajouter des produits d'abord.");
+                return;
+            }
+            toggleCart(false);
+            
+            // حقن ملخص السلة في صفحة الدفع
+            const checkoutList = document.getElementById('checkout-items-list');
+            checkoutList.innerHTML = '';
+            
+            let subtotal = 0;
+            cart.forEach(item => {
+                subtotal += item.price * item.quantity;
+                const itemEl = document.createElement('div');
+                itemEl.className = "flex py-3 justify-between items-center text-sm";
+                itemEl.innerHTML = `
+                    <div>
+                        <span class="font-medium text-brand-dark">${item.name}</span>
+                        <p class="text-[10px] text-brand-gray tracking-wider uppercase">${item.size} ml x ${item.quantity}</p>
+                    </div>
+                    <span class="font-semibold text-brand-dark">${(item.price * item.quantity).toLocaleString()} DZD</span>
+                `;
+                checkoutList.appendChild(itemEl);
+            });
+
+            document.getElementById('checkout-subtotal').innerText = `${subtotal.toLocaleString()} DZD`;
+            
+            // حساب الشحن والتكلفة الكلية
+            updateCheckoutTotals();
+            showView('checkout');
+        }
+
+        // عند تغيير الولاية
+        function onWilayaChange() {
+            updateCheckoutTotals();
+        }
+
+        // تحديث مجموع الفاتورة الكلي وتكلفة الشحن حسب الولاية
+        function updateCheckoutTotals() {
+            const dropdown = document.getElementById('cust-wilaya');
+            const selectedWilayaCode = parseInt(dropdown.value);
+            
+            let shippingCost = 0;
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            if (selectedWilayaCode) {
+                const wilaya = algeriaWilayas.find(w => w.code === selectedWilayaCode);
+                if (wilaya) {
+                    shippingCost = wilaya.shipping;
+                }
+            }
+
+            // إلغاء تكلفة الشحن إذا زاد الشراء عن 15 ألف دينار جزائري كعرض ترويجي للماركة
+            if (subtotal >= 15000) {
+                shippingCost = 0;
+            }
+
+            const total = subtotal + shippingCost;
+
+            document.getElementById('checkout-shipping').innerText = shippingCost === 0 ? "Gratuit" : `${shippingCost.toLocaleString()} DZD`;
+            document.getElementById('checkout-total').innerText = `${total.toLocaleString()} DZD`;
+        }
+
+        // معالجة إرسال طلب الشراء بعد التحقق من البيانات
+        function handleCheckoutSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('cust-name').value;
+            const phone = document.getElementById('cust-phone').value;
+            const wilayaCode = document.getElementById('cust-wilaya').value;
+            const commune = document.getElementById('cust-commune').value;
+            const address = document.getElementById('cust-address').value;
+
+            if (!name || !phone || !wilayaCode || !commune || !address) {
+                alert("Veuillez remplir tous les champs obligatoires.");
+                return;
+            }
+
+            // إنشاء مرجع طلب وهمي عشوائي وجميل
+            const orderRef = `#EP-${Math.floor(1000 + Math.random() * 9000)}`;
+            document.getElementById('success-ref').innerText = orderRef;
+
+            // تفريغ السلة بعد الطلب الناجح
+            cart = [];
+            updateCartUI();
+            
+            // إعادة ضبط النموذج
+            document.getElementById('cod-form').reset();
+            
+            showView('success');
+        }
+    </script>
+</body>
+</html>
